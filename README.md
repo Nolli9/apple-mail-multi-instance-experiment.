@@ -49,3 +49,17 @@ Forcing separate user containers?
 Using VM/container isolation?
 
 Despite these limitations, I still like Apple Mail — for me, it represents the Zen of email clients: simple, reliable, and uncluttered. That’s exactly why I explored whether it could stretch into true multi-domain operation.
+
+Lessons Learned from Recovery
+
+During testing, Apple Mail refused to launch after symlink and rename experiments. The recovery process showed:
+
+Apple Mail is container-bound – it requires ~/Library/Mail and ~/Library/Containers/com.apple.mail with those exact names.
+
+Symlinks don’t work – macOS sandboxing rejects them, even if Finder shows them as valid.
+
+Data stays safe – mail archives in ~/Library/Mail-* weren’t lost, just inaccessible until the container was rebuilt.
+
+Fix – removing the bad symlink (rm ~/Library/Containers/com.apple.mail) let macOS rebuild a valid container, restoring Mail.
+
+Architecture limit – proves again that true multi-domain, multi-instance Mail isn’t possible without Apple changing the system architecture.
