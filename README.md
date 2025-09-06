@@ -47,3 +47,5 @@ Cloning Mail with a new bundle ID (e.g. com.apple.mail.domain1)?
 Forcing separate user containers?
 
 Using VM/container isolation?
+
+Despite these limitations, I still like Apple Mail — for me, it represents the Zen of email clients: simple, reliable, and uncluttered. That’s exactly why I explored whether it could stretch into true multi-domain operation.
